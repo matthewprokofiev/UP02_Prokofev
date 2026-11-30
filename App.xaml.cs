@@ -12,7 +12,7 @@ using System.Windows.Markup;
 namespace UP02_Prokofev
 {
     /// <summary>
-    /// Interaction logic for App.xaml
+    /// Приложение, хранит текущего пользователя
     /// </summary>
     public partial class App : Application
     {
@@ -21,11 +21,17 @@ namespace UP02_Prokofev
         /// </summary>
         public static User CurrentUser;
 
+        /// <summary>
+        /// Проверка роли администратора
+        /// </summary>
         public static bool IsAdmin()
         {
             return CurrentUser != null && CurrentUser.Role.RoleName == "Администратор";
         }
 
+        /// <summary>
+        /// Проверка роли менеджера
+        /// </summary>
         public static bool IsManager()
         {
             return CurrentUser != null && CurrentUser.Role.RoleName == "Менеджер";

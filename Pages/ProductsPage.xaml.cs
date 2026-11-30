@@ -17,7 +17,7 @@ using System.Windows.Shapes;
 namespace UP02_Prokofev.Pages
 {
     /// <summary>
-    /// Interaction logic for ProductsPage.xaml
+    /// Страница списка товаров
     /// </summary>
     public partial class ProductsPage : Page
     {
@@ -61,6 +61,8 @@ namespace UP02_Prokofev.Pages
         /// <summary>
         /// Фильтр товаров
         /// </summary>
+        /// <param name="products">Список товаров</param>
+        /// <returns>Товары по выбранному пункту фильтра</returns>
         private List<Product> ApplyFilter(List<Product> products)
         {
             switch (cmbFilter.SelectedIndex)
@@ -79,6 +81,8 @@ namespace UP02_Prokofev.Pages
         /// <summary>
         /// Поиск по всем полям товара
         /// </summary>
+        /// <param name="products">Список товаров</param>
+        /// <returns>Товары, в которых есть все слова поиска</returns>
         private List<Product> ApplySearch(List<Product> products)
         {
             string[] words = txtSearch.Text.ToLower().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
@@ -90,6 +94,8 @@ namespace UP02_Prokofev.Pages
         /// <summary>
         /// Сортировка товаров
         /// </summary>
+        /// <param name="products">Список товаров</param>
+        /// <returns>Отсортированный список</returns>
         private List<Product> ApplySort(List<Product> products)
         {
             switch (cmbSort.SelectedIndex)
