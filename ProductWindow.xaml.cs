@@ -29,7 +29,7 @@ namespace UP02_Prokofev
             InitializeComponent();
             product = selectedProduct;
             cmbCategory.ItemsSource = Entities.GetContext().Category.ToList();
-            cmbSupplier.ItemsSource = Entities.GetContext().Supplier.ToList();
+            cmbManufacturer.ItemsSource = Entities.GetContext().Manufacturer.ToList();
 
             if (product == null)
             {
@@ -53,8 +53,8 @@ namespace UP02_Prokofev
             txtName.Text = product.ProductName;
             cmbCategory.SelectedItem = product.Category;
             txtDescription.Text = product.Description;
-            txtManufacturer.Text = product.Manufacturer.ManufacturerName;
-            cmbSupplier.SelectedItem = product.Supplier;
+            cmbManufacturer.SelectedItem = product.Manufacturer;
+            txtSupplier.Text = product.Supplier.SupplierName;
             txtPrice.Text = product.Price.ToString();
             txtUnit.Text = product.Unit.UnitName;
             txtQuantity.Text = product.QuantityInStock.ToString();
@@ -82,10 +82,10 @@ namespace UP02_Prokofev
                 errors.AppendLine("• Введите наименование товара.");
             if (cmbCategory.SelectedItem == null)
                 errors.AppendLine("• Выберите категорию товара из списка.");
-            if (txtManufacturer.Text.Trim() == "")
-                errors.AppendLine("• Введите производителя.");
-            if (cmbSupplier.SelectedItem == null)
-                errors.AppendLine("• Выберите поставщика из списка.");
+            if (cmbManufacturer.SelectedItem == null)
+                errors.AppendLine("• Выберите производителя из списка.");
+            if (txtSupplier.Text.Trim() == "")
+                errors.AppendLine("• Введите поставщика.");
 
             decimal price;
             if (!decimal.TryParse(txtPrice.Text.Replace('.', ','), out price) || price < 0 || price > 99999999.99m)
@@ -118,18 +118,18 @@ namespace UP02_Prokofev
         }
 
         /// <summary>
-        /// Поиск или добавление производителя
+        /// Поиск или добавление поставщика
         /// </summary>
-        private Manufacturer GetManufacturer(string name)
+        private Supplier GetSupplier(string name)
         {
-            Manufacturer manufacturer = Entities.GetContext().Manufacturer.FirstOrDefault(m => m.ManufacturerName == name);
-            if (manufacturer == null)
+            Supplier supplier = Entities.GetContext().Supplier.FirstOrDefault(s => s.SupplierName == name);
+            if (supplier == null)
             {
-                manufacturer = new Manufacturer();
-                manufacturer.ManufacturerName = name;
-                Entities.GetContext().Manufacturer.Add(manufacturer);
+                supplier = new Supplier();
+                supplier.SupplierName = name;
+                Entities.GetContext().Supplier.Add(supplier);
             }
-            return manufacturer;
+            return supplier;
         }
 
         /// <summary>
@@ -239,8 +239,8 @@ namespace UP02_Prokofev
             product.ProductName = txtName.Text.Trim();
             product.Category = (Category)cmbCategory.SelectedItem;
             product.Description = txtDescription.Text.Trim();
-            product.Manufacturer = GetManufacturer(txtManufacturer.Text.Trim());
-            product.Supplier = (Supplier)cmbSupplier.SelectedItem;
+            product.Manufacturer = (Manufacturer)cmbManufacturer.SelectedItem;
+            product.Supplier = GetSupplier(txtSupplier.Text.Trim());
             product.Price = decimal.Parse(txtPrice.Text.Replace('.', ','));
             product.Unit = GetUnit(txtUnit.Text.Trim());
             product.QuantityInStock = int.Parse(txtQuantity.Text);

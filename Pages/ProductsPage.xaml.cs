@@ -49,8 +49,8 @@ namespace UP02_Prokofev.Pages
 
         private void LoadFilter()
         {
-            List<string> items = Entities.GetContext().Supplier.Select(s => s.SupplierName).OrderBy(s => s).ToList();
-            items.Insert(0, "Все поставщики");
+            List<string> items = Entities.GetContext().Manufacturer.Select(m => m.ManufacturerName).OrderBy(m => m).ToList();
+            items.Insert(0, "Все производители");
             cmbFilter.ItemsSource = items;
             cmbFilter.SelectedIndex = 0;
         }
@@ -62,8 +62,8 @@ namespace UP02_Prokofev.Pages
         {
             if (cmbFilter.SelectedIndex <= 0)
                 return products;
-            string supplier = cmbFilter.SelectedItem.ToString();
-            return products.Where(p => p.Supplier.SupplierName == supplier).ToList();
+            string manufacturer = cmbFilter.SelectedItem.ToString();
+            return products.Where(p => p.Manufacturer.ManufacturerName == manufacturer).ToList();
         }
 
         /// <summary>
@@ -92,6 +92,10 @@ namespace UP02_Prokofev.Pages
                     return products.OrderBy(p => p.Price).ToList();
                 case 4:
                     return products.OrderByDescending(p => p.Price).ToList();
+                case 5:
+                    return products.OrderBy(p => p.Discount).ToList();
+                case 6:
+                    return products.OrderByDescending(p => p.Discount).ToList();
                 default:
                     return products;
             }

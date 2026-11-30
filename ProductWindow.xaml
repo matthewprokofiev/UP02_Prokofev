@@ -66,11 +66,11 @@
                      AcceptsReturn="True" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"/>
 
             <TextBlock Grid.Row="5" Text="Производитель" Style="{StaticResource LabelText}"/>
-            <TextBox x:Name="txtManufacturer" Grid.Row="5" Grid.Column="1" MaxLength="100"
-                     ToolTip="Название производителя. Если его нет в базе, он будет добавлен"/>
+            <ComboBox x:Name="cmbManufacturer" Grid.Row="5" Grid.Column="1" DisplayMemberPath="ManufacturerName"/>
 
             <TextBlock Grid.Row="6" Text="Поставщик" Style="{StaticResource LabelText}"/>
-            <ComboBox x:Name="cmbSupplier" Grid.Row="6" Grid.Column="1" DisplayMemberPath="SupplierName"/>
+            <TextBox x:Name="txtSupplier" Grid.Row="6" Grid.Column="1" MaxLength="100"
+                     ToolTip="Название поставщика. Если его нет в базе, он будет добавлен"/>
 
             <TextBlock Grid.Row="7" Text="Цена, руб." Style="{StaticResource LabelText}"/>
             <TextBox x:Name="txtPrice" Grid.Row="7" Grid.Column="1"

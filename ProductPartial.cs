@@ -8,7 +8,7 @@ namespace UP02_Prokofev
 {
     public partial class Product
     {
-        public const int DiscountLimit = 17;
+        public const int DiscountLimit = 12;
 
         public static string ImagesFolder
         {

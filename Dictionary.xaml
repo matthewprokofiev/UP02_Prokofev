@@ -3,16 +3,16 @@
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <!-- Название, шрифт и цвета -->
-    <sys:String x:Key="CompanyName">ООО «МирИгрушек»</sys:String>
-    <FontFamily x:Key="MainFont">Arial</FontFamily>
+    <sys:String x:Key="CompanyName">ООО «СтройМатериалы»</sys:String>
+    <FontFamily x:Key="MainFont">Calibri</FontFamily>
     <SolidColorBrush x:Key="MainBrush" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="AdditionalBrush" Color="#F5DEB3"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
+    <SolidColorBrush x:Key="AdditionalBrush" Color="#DAA520"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#B8860B"/>
     <SolidColorBrush x:Key="AccentTextBrush" Color="#000000"/>
     <SolidColorBrush x:Key="TextBrush" Color="#000000"/>
 
     <!-- Подсветка товаров в списке -->
-    <SolidColorBrush x:Key="DiscountBrush" Color="#FFDEAD"/>
+    <SolidColorBrush x:Key="DiscountBrush" Color="#F4A460"/>
     <SolidColorBrush x:Key="NoStockBrush" Color="LightBlue"/>
 
     <Style TargetType="Button">
