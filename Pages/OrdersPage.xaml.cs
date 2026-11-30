@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 namespace UP02_Prokofev.Pages
 {
     /// <summary>
-    /// Interaction logic for OrdersPage.xaml
+    /// Страница списка заказов
     /// </summary>
     public partial class OrdersPage : Page
     {

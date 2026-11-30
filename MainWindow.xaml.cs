@@ -17,7 +17,7 @@ using UP02_Prokofev.Pages;
 namespace UP02_Prokofev
 {
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// Главное окно: шапка и фрейм со страницами
     /// </summary>
     public partial class MainWindow : Window
     {
