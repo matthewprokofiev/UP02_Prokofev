@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -179,11 +180,14 @@ namespace UP02_Prokofev
             }
             catch (Exception ex)
             {
+                Debug.WriteLine("Ошибка сохранения заказа: " + ex);
                 MessageBox.Show("Не удалось сохранить заказ в базе данных.\n" + ex.Message,
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
+            Debug.WriteLine("Заказ сохранён: № " + order.OrderID + ", код получения " + order.ReceiveCode
+                + ", состав " + order.ArticleText + ", статус " + order.OrderStatus.OrderStatusName);
             MessageBox.Show("Заказ сохранён.", "Сохранение", MessageBoxButton.OK, MessageBoxImage.Information);
             Close();
         }
@@ -198,6 +202,7 @@ namespace UP02_Prokofev
             Entities.GetContext().OrderProduct.RemoveRange(order.OrderProduct.ToList());
             Entities.GetContext().Order.Remove(order);
             Entities.GetContext().SaveChanges();
+            Debug.WriteLine("Заказ удалён: № " + order.OrderID);
             MessageBox.Show("Заказ удалён.", "Удаление", MessageBoxButton.OK, MessageBoxImage.Information);
             Close();
         }

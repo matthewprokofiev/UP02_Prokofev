@@ -1,6 +1,7 @@
 using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -176,6 +177,8 @@ namespace UP02_Prokofev
             {
                 encoder.Save(stream);
             }
+            Debug.WriteLine("Фото " + source.PixelWidth + "×" + source.PixelHeight + " сохранено как " + fileName
+                + " " + photo.PixelWidth + "×" + photo.PixelHeight);
             return fileName;
         }
 
@@ -253,6 +256,7 @@ namespace UP02_Prokofev
             }
             catch (Exception ex)
             {
+                Debug.WriteLine("Ошибка сохранения товара: " + ex);
                 MessageBox.Show("Не удалось сохранить товар в базе данных.\n" + ex.Message,
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -260,6 +264,8 @@ namespace UP02_Prokofev
 
             if (newPhotoFile != null && oldPhoto != product.Photo)
                 DeletePhoto(oldPhoto);
+            Debug.WriteLine("Товар сохранён: ID " + product.ProductID + ", артикул " + product.Article
+                + ", цена " + product.Price + ", скидка " + product.Discount + "%, фото " + product.Photo);
 
             MessageBox.Show("Товар сохранён.", "Сохранение", MessageBoxButton.OK, MessageBoxImage.Information);
             Close();
@@ -285,6 +291,7 @@ namespace UP02_Prokofev
             Entities.GetContext().Product.Remove(product);
             Entities.GetContext().SaveChanges();
             DeletePhoto(photo);
+            Debug.WriteLine("Товар удалён: артикул " + product.Article + ", фото " + photo);
             MessageBox.Show("Товар удалён.", "Удаление", MessageBoxButton.OK, MessageBoxImage.Information);
             Close();
         }

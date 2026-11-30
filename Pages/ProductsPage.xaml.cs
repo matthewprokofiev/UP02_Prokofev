@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -99,10 +100,13 @@ namespace UP02_Prokofev.Pages
         private void UpdateProducts()
         {
             List<Product> products = Entities.GetContext().Product.ToList();
+            int allCount = products.Count;
             products = ApplyFilter(products);
             products = ApplySearch(products);
             products = ApplySort(products);
             lvProducts.ItemsSource = products;
+            Debug.WriteLine("Список товаров: показано " + products.Count + " из " + allCount + ", поиск «" + txtSearch.Text
+                + "», сортировка № " + cmbSort.SelectedIndex + ", фильтр «" + cmbFilter.SelectedItem + "»");
         }
 
         private void TxtSearch_TextChanged(object sender, TextChangedEventArgs e)

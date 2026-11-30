@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -51,6 +52,7 @@ namespace UP02_Prokofev.Pages
             User user = FindUser(login, password);
             if (user == null)
             {
+                Debug.WriteLine("Вход: неверный логин или пароль, логин «" + login + "»");
                 MessageBox.Show("Неверный логин или пароль.\nПроверьте раскладку клавиатуры и Caps Lock и введите данные ещё раз.",
                     "Ошибка входа", MessageBoxButton.OK, MessageBoxImage.Error);
                 pbPassword.Password = "";
@@ -58,12 +60,14 @@ namespace UP02_Prokofev.Pages
             }
 
             App.CurrentUser = user;
+            Debug.WriteLine("Вход: " + user.FullName + ", роль " + user.Role.RoleName);
             NavigationService.Navigate(new ProductsPage());
         }
 
         private void BtnGuest_Click(object sender, RoutedEventArgs e)
         {
             App.CurrentUser = null;
+            Debug.WriteLine("Вход: гость");
             NavigationService.Navigate(new ProductsPage());
         }
     }
