@@ -1,0 +1,100 @@
+<Window x:Class="UP02_Prokofev.ProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UP02_Prokofev"
+        mc:Ignorable="d"
+        Title="Товар" Height="640" Width="900" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Icon="/images/icon.ico"
+        FontFamily="{StaticResource MainFont}"
+        Background="{StaticResource MainBrush}">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Column="0" Grid.Row="0">
+            <Border Style="{StaticResource CardBorder}" Width="310" Height="210" Padding="4">
+                <Image x:Name="imgPhoto" Stretch="Uniform"/>
+            </Border>
+            <Button x:Name="btnPhoto" Content="Выбрать фото" Margin="5,10,5,5" Click="BtnPhoto_Click"
+                    ToolTip="Фото уменьшится до 300×200 пикселей и сохранится в папку программы"/>
+        </StackPanel>
+
+        <Grid Grid.Column="1" Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="txtIdLabel" Grid.Row="0" Text="ID товара" Style="{StaticResource LabelText}"/>
+            <TextBox x:Name="txtId" Grid.Row="0" Grid.Column="1" IsReadOnly="True" Background="#EEEEEE"
+                     ToolTip="ID назначается автоматически, изменить его нельзя"/>
+
+            <TextBlock Grid.Row="1" Text="Артикул" Style="{StaticResource LabelText}"/>
+            <TextBox x:Name="txtArticle" Grid.Row="1" Grid.Column="1" MaxLength="20"
+                     ToolTip="Артикул товара, например PMEZMH, не больше 20 символов"/>
+
+            <TextBlock Grid.Row="2" Text="Наименование" Style="{StaticResource LabelText}"/>
+            <TextBox x:Name="txtName" Grid.Row="2" Grid.Column="1" MaxLength="300"/>
+
+            <TextBlock Grid.Row="3" Text="Категория" Style="{StaticResource LabelText}"/>
+            <ComboBox x:Name="cmbCategory" Grid.Row="3" Grid.Column="1" DisplayMemberPath="CategoryName"/>
+
+            <TextBlock Grid.Row="4" Text="Описание" Style="{StaticResource LabelText}" VerticalAlignment="Top"/>
+            <TextBox x:Name="txtDescription" Grid.Row="4" Grid.Column="1" Height="70" TextWrapping="Wrap"
+                     AcceptsReturn="True" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"/>
+
+            <TextBlock Grid.Row="5" Text="Производитель" Style="{StaticResource LabelText}"/>
+            <TextBox x:Name="txtManufacturer" Grid.Row="5" Grid.Column="1" MaxLength="100"
+                     ToolTip="Название производителя. Если его нет в базе, он будет добавлен"/>
+
+            <TextBlock Grid.Row="6" Text="Поставщик" Style="{StaticResource LabelText}"/>
+            <ComboBox x:Name="cmbSupplier" Grid.Row="6" Grid.Column="1" DisplayMemberPath="SupplierName"/>
+
+            <TextBlock Grid.Row="7" Text="Цена, руб." Style="{StaticResource LabelText}"/>
+            <TextBox x:Name="txtPrice" Grid.Row="7" Grid.Column="1"
+                     ToolTip="Число не меньше 0, можно с копейками, например 1499,90"/>
+
+            <TextBlock Grid.Row="8" Text="Единица измерения" Style="{StaticResource LabelText}"/>
+            <TextBox x:Name="txtUnit" Grid.Row="8" Grid.Column="1" MaxLength="20"
+                     ToolTip="Например шт."/>
+
+            <TextBlock Grid.Row="9" Text="Количество на складе" Style="{StaticResource LabelText}"/>
+            <TextBox x:Name="txtQuantity" Grid.Row="9" Grid.Column="1"
+                     ToolTip="Целое число не меньше 0"/>
+
+            <TextBlock Grid.Row="10" Text="Действующая скидка, %" Style="{StaticResource LabelText}"/>
+            <TextBox x:Name="txtDiscount" Grid.Row="10" Grid.Column="1"
+                     ToolTip="Целое число от 0 до 100"/>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button x:Name="btnDelete" Content="Удалить товар" Click="BtnDelete_Click"
+                    ToolTip="Удалить товар, если его нет в заказах"/>
+            <Button x:Name="btnSave" Content="Сохранить" Click="BtnSave_Click"/>
+            <Button x:Name="btnBack" Content="Назад" Click="BtnBack_Click"
+                    ToolTip="Закрыть форму без сохранения"/>
+        </StackPanel>
+    </Grid>
+</Window>
