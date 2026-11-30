@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -40,6 +41,21 @@ namespace UP02_Prokofev
                 Title = "Редактирование заказа № " + order.OrderID;
                 LoadOrder();
             }
+        }
+
+        /// <summary>
+        /// Русская подсказка в пустом поле даты
+        /// </summary>
+        private void DatePicker_Loaded(object sender, RoutedEventArgs e)
+        {
+            DatePicker datePicker = (DatePicker)sender;
+            DatePickerTextBox textBox = datePicker.Template.FindName("PART_TextBox", datePicker) as DatePickerTextBox;
+            if (textBox == null)
+                return;
+            textBox.ApplyTemplate();
+            ContentControl watermark = textBox.Template.FindName("PART_Watermark", textBox) as ContentControl;
+            if (watermark != null)
+                watermark.Content = "Выберите дату";
         }
 
         private void LoadOrder()

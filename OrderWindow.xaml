@@ -40,11 +40,11 @@
         <ComboBox x:Name="cmbPickupPoint" Grid.Row="3" Grid.Column="1" DisplayMemberPath="Address"/>
 
         <TextBlock Grid.Row="4" Text="Дата заказа" Style="{StaticResource LabelText}"/>
-        <DatePicker x:Name="dpOrderDate" Grid.Row="4" Grid.Column="1"/>
+        <DatePicker x:Name="dpOrderDate" Grid.Row="4" Grid.Column="1" Loaded="DatePicker_Loaded"/>
 
         <TextBlock Grid.Row="5" Text="Дата выдачи" Style="{StaticResource LabelText}"/>
         <DatePicker x:Name="dpDeliveryDate" Grid.Row="5" Grid.Column="1"
-                    ToolTip="Не раньше даты заказа"/>
+                    ToolTip="Не раньше даты заказа" Loaded="DatePicker_Loaded"/>
 
         <TextBlock Grid.Row="6" Text="Клиент" Style="{StaticResource LabelText}"/>
         <ComboBox x:Name="cmbClient" Grid.Row="6" Grid.Column="1" DisplayMemberPath="FullName"/>
