@@ -21,12 +21,15 @@ namespace UP02_Prokofev.Pages
     /// </summary>
     public partial class ProductsPage : Page
     {
+        private bool isLoading = true;
+
         public ProductsPage()
         {
             InitializeComponent();
             SetRights();
             LoadFilter();
             cmbSort.SelectedIndex = 0;
+            isLoading = false;
             UpdateProducts();
         }
 
@@ -99,6 +102,8 @@ namespace UP02_Prokofev.Pages
         /// </summary>
         private void UpdateProducts()
         {
+            if (isLoading)
+                return;
             List<Product> products = Entities.GetContext().Product.ToList();
             int allCount = products.Count;
             products = ApplyFilter(products);
