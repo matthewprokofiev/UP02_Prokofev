@@ -8,7 +8,7 @@ namespace UP02_Prokofev
 {
     public partial class Product
     {
-        public const int DiscountLimit = 17;
+        public const int DiscountLimit = 15;
 
         public static string ImagesFolder
         {
@@ -35,6 +35,19 @@ namespace UP02_Prokofev
                 if (Discount > DiscountLimit)
                     return (Brush)Application.Current.FindResource("DiscountBrush");
                 return (Brush)Application.Current.FindResource("MainBrush");
+            }
+        }
+
+        /// <summary>
+        /// Цвет текста карточки товара
+        /// </summary>
+        public Brush RowForeground
+        {
+            get
+            {
+                if (QuantityInStock > 0 && Discount > DiscountLimit)
+                    return (Brush)Application.Current.FindResource("DiscountTextBrush");
+                return (Brush)Application.Current.FindResource("TextBrush");
             }
         }
 

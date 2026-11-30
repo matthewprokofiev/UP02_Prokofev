@@ -27,8 +27,10 @@
                 <ComboBoxItem Content="Количество по убыванию"/>
                 <ComboBoxItem Content="Цена по возрастанию"/>
                 <ComboBoxItem Content="Цена по убыванию"/>
+                <ComboBoxItem Content="Скидка по возрастанию"/>
+                <ComboBoxItem Content="Скидка по убыванию"/>
             </ComboBox>
-            <TextBlock x:Name="txtFilterLabel" Text="Поставщик:" Style="{StaticResource LabelText}"/>
+            <TextBlock x:Name="txtFilterLabel" Text="Скидка:" Style="{StaticResource LabelText}"/>
             <ComboBox x:Name="cmbFilter" Width="200" SelectionChanged="CmbFilter_SelectionChanged"/>
         </WrapPanel>
 
@@ -42,7 +44,8 @@
             </ListView.ItemContainerStyle>
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border Style="{StaticResource CardBorder}" Background="{Binding RowBackground}">
+                    <Border Style="{StaticResource CardBorder}" Background="{Binding RowBackground}"
+                            TextElement.Foreground="{Binding RowForeground}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="170"/>
@@ -65,20 +68,24 @@
                                     <TextBlock Text="{Binding Manufacturer.ManufacturerName, StringFormat='Производитель: {0}'}"/>
                                     <TextBlock Text="{Binding Supplier.SupplierName, StringFormat='Поставщик: {0}'}"/>
                                     <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="Цена: "/>
-                                        <TextBlock Text="{Binding Price, StringFormat={}{0:N2} руб.}" Foreground="Red"
-                                                   TextDecorations="Strikethrough" Margin="0,0,8,0">
-                                            <TextBlock.Style>
-                                                <Style TargetType="TextBlock">
-                                                    <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding Discount}" Value="0">
-                                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                                        </DataTrigger>
-                                                    </Style.Triggers>
-                                                </Style>
-                                            </TextBlock.Style>
-                                        </TextBlock>
-                                        <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:N2} руб.}" Foreground="Black"/>
+                                        <TextBlock Text="Цена: " VerticalAlignment="Center"/>
+                                        <Border Background="{StaticResource MainBrush}" Padding="3,0" CornerRadius="2">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Price, StringFormat={}{0:N2} руб.}" Foreground="Red"
+                                                           TextDecorations="Strikethrough" Margin="0,0,8,0">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding Discount}" Value="0">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:N2} руб.}" Foreground="Black"/>
+                                            </StackPanel>
+                                        </Border>
                                     </StackPanel>
                                     <TextBlock Text="{Binding Unit.UnitName, StringFormat='Единица измерения: {0}'}"/>
                                     <TextBlock Text="{Binding QuantityInStock, StringFormat='Количество на складе: {0}'}"/>

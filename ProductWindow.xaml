@@ -53,7 +53,7 @@
 
             <TextBlock Grid.Row="1" Text="Артикул" Style="{StaticResource LabelText}"/>
             <TextBox x:Name="txtArticle" Grid.Row="1" Grid.Column="1" MaxLength="20"
-                     ToolTip="Артикул товара, например PMEZMH, не больше 20 символов"/>
+                     ToolTip="Артикул товара, например A112T4, не больше 20 символов"/>
 
             <TextBlock Grid.Row="2" Text="Наименование" Style="{StaticResource LabelText}"/>
             <TextBox x:Name="txtName" Grid.Row="2" Grid.Column="1" MaxLength="300"/>

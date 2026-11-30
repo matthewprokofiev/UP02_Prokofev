@@ -29,7 +29,8 @@ namespace UP02_Prokofev
             order = selectedOrder;
             cmbStatus.ItemsSource = Entities.GetContext().OrderStatus.ToList();
             cmbPickupPoint.ItemsSource = Entities.GetContext().PickupPoint.ToList();
-            cmbClient.ItemsSource = Entities.GetContext().User.Where(u => u.Role.RoleName == "Авторизированный клиент").ToList();
+            // клиентом может быть любой пользователь
+            cmbClient.ItemsSource = Entities.GetContext().User.OrderBy(u => u.FullName).ToList();
 
             if (order == null)
             {
@@ -78,7 +79,7 @@ namespace UP02_Prokofev
             string[] parts = text.Split(',');
             if (text.Trim() == "" || parts.Length % 2 != 0)
             {
-                errors.AppendLine("• Введите артикулы и количество через запятую, например: PMEZMH, 2, BPV4MM, 1.");
+                errors.AppendLine("• Введите артикулы и количество через запятую, например: A112T4, 2, G843H5, 1.");
                 return items;
             }
 

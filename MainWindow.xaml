@@ -18,14 +18,16 @@
 
         <Grid Grid.Row="0" Background="{StaticResource AdditionalBrush}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                <Image Source="/images/logo.png" Width="60" Height="60" Margin="5"/>
+                <Image Source="/images/logo.png" Height="56" Margin="5" Stretch="Uniform"/>
                 <StackPanel VerticalAlignment="Center" Margin="5,0">
-                    <TextBlock Text="{StaticResource CompanyName}" FontSize="20" FontWeight="Bold"/>
-                    <TextBlock x:Name="txtTitle" FontSize="14"/>
+                    <TextBlock Text="{StaticResource CompanyName}" FontSize="20" FontWeight="Bold"
+                               Foreground="{StaticResource AdditionalTextBrush}"/>
+                    <TextBlock x:Name="txtTitle" FontSize="14" Foreground="{StaticResource AdditionalTextBrush}"/>
                 </StackPanel>
             </StackPanel>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                <TextBlock x:Name="txtUser" FontSize="14" VerticalAlignment="Center" Margin="10,0"/>
+                <TextBlock x:Name="txtUser" FontSize="14" VerticalAlignment="Center" Margin="10,0"
+                           Foreground="{StaticResource AdditionalTextBrush}"/>
                 <Button x:Name="btnBack" Content="Назад" Click="BtnBack_Click"
                         ToolTip="Вернуться к списку товаров"/>
                 <Button x:Name="btnExit" Content="Выход" Click="BtnExit_Click"

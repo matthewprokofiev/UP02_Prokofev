@@ -3,17 +3,19 @@
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <!-- Название, шрифт и цвета -->
-    <sys:String x:Key="CompanyName">ООО «МирИгрушек»</sys:String>
+    <sys:String x:Key="CompanyName">ООО «ВелосипедДрайв»</sys:String>
     <FontFamily x:Key="MainFont">Arial</FontFamily>
     <SolidColorBrush x:Key="MainBrush" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="AdditionalBrush" Color="#F5DEB3"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="#DEB887"/>
-    <SolidColorBrush x:Key="AccentTextBrush" Color="#000000"/>
+    <SolidColorBrush x:Key="AdditionalBrush" Color="#6A5ACD"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#4B0082"/>
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="TextBrush" Color="#000000"/>
+    <SolidColorBrush x:Key="AdditionalTextBrush" Color="#FFFFFF"/>
 
     <!-- Подсветка товаров в списке -->
-    <SolidColorBrush x:Key="DiscountBrush" Color="#FFDEAD"/>
-    <SolidColorBrush x:Key="NoStockBrush" Color="LightBlue"/>
+    <SolidColorBrush x:Key="DiscountBrush" Color="#483D8B"/>
+    <SolidColorBrush x:Key="DiscountTextBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="NoStockBrush" Color="LightGray"/>
 
     <Style TargetType="Button">
         <Setter Property="Height" Value="32"/>

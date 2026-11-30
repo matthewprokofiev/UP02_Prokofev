@@ -46,8 +46,11 @@ namespace UP02_Prokofev.Pages
 
         private void LoadFilter()
         {
-            List<string> items = Entities.GetContext().Supplier.Select(s => s.SupplierName).OrderBy(s => s).ToList();
-            items.Insert(0, "Все поставщики");
+            List<string> items = new List<string>();
+            items.Add("Все диапазоны");
+            items.Add("0–11,99%");
+            items.Add("12–18,99%");
+            items.Add("19% и более");
             cmbFilter.ItemsSource = items;
             cmbFilter.SelectedIndex = 0;
         }
@@ -57,10 +60,17 @@ namespace UP02_Prokofev.Pages
         /// </summary>
         private List<Product> ApplyFilter(List<Product> products)
         {
-            if (cmbFilter.SelectedIndex <= 0)
-                return products;
-            string supplier = cmbFilter.SelectedItem.ToString();
-            return products.Where(p => p.Supplier.SupplierName == supplier).ToList();
+            switch (cmbFilter.SelectedIndex)
+            {
+                case 1:
+                    return products.Where(p => p.Discount < 12).ToList();
+                case 2:
+                    return products.Where(p => p.Discount >= 12 && p.Discount < 19).ToList();
+                case 3:
+                    return products.Where(p => p.Discount >= 19).ToList();
+                default:
+                    return products;
+            }
         }
 
         /// <summary>
@@ -89,6 +99,10 @@ namespace UP02_Prokofev.Pages
                     return products.OrderBy(p => p.Price).ToList();
                 case 4:
                     return products.OrderByDescending(p => p.Price).ToList();
+                case 5:
+                    return products.OrderBy(p => p.Discount).ToList();
+                case 6:
+                    return products.OrderByDescending(p => p.Discount).ToList();
                 default:
                     return products;
             }

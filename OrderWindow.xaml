@@ -29,7 +29,7 @@
 
         <TextBlock Grid.Row="0" Text="Артикул" Style="{StaticResource LabelText}"/>
         <TextBox x:Name="txtArticle" Grid.Row="0" Grid.Column="1"
-                 ToolTip="Артикулы товаров и количество через запятую, например: PMEZMH, 2, BPV4MM, 1"/>
+                 ToolTip="Артикулы товаров и количество через запятую, например: A112T4, 2, G843H5, 1"/>
         <TextBlock Grid.Row="1" Grid.Column="1" Margin="5,0,5,5" Foreground="Gray" FontSize="12"
                    Text="Формат: артикул, количество, артикул, количество"/>
 
