@@ -7,6 +7,7 @@ namespace UP02_Prokofev
         /// <summary>
         /// Общий контекст базы данных
         /// </summary>
+        /// <returns>Контекст Entities</returns>
         public static Entities GetContext()
         {
             if (_context == null)

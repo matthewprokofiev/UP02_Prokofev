@@ -17,7 +17,7 @@ using System.Windows.Media.Imaging;
 namespace UP02_Prokofev
 {
     /// <summary>
-    /// Interaction logic for ProductWindow.xaml
+    /// Окно добавления и редактирования товара
     /// </summary>
     public partial class ProductWindow : Window
     {
@@ -65,6 +65,7 @@ namespace UP02_Prokofev
         /// <summary>
         /// Проверка заполнения полей
         /// </summary>
+        /// <returns>Текст ошибок или пустая строка</returns>
         private string CheckFields()
         {
             StringBuilder errors = new StringBuilder();
@@ -110,6 +111,7 @@ namespace UP02_Prokofev
         /// <summary>
         /// ID нового товара: максимальный + 1
         /// </summary>
+        /// <returns>Новый ID товара</returns>
         private int GetNewId()
         {
             if (Entities.GetContext().Product.Count() == 0)
@@ -120,6 +122,8 @@ namespace UP02_Prokofev
         /// <summary>
         /// Поиск или добавление производителя
         /// </summary>
+        /// <param name="name">Название производителя</param>
+        /// <returns>Производитель из базы или новый</returns>
         private Manufacturer GetManufacturer(string name)
         {
             Manufacturer manufacturer = Entities.GetContext().Manufacturer.FirstOrDefault(m => m.ManufacturerName == name);
@@ -135,6 +139,8 @@ namespace UP02_Prokofev
         /// <summary>
         /// Поиск или добавление единицы измерения
         /// </summary>
+        /// <param name="name">Название единицы измерения</param>
+        /// <returns>Единица измерения из базы или новая</returns>
         private Unit GetUnit(string name)
         {
             Unit unit = Entities.GetContext().Unit.FirstOrDefault(u => u.UnitName == name);
@@ -150,6 +156,8 @@ namespace UP02_Prokofev
         /// <summary>
         /// Уменьшение фото до 300×200 и сохранение в папку images
         /// </summary>
+        /// <param name="sourceFile">Путь к выбранному фото</param>
+        /// <returns>Имя нового файла в папке images</returns>
         private string SavePhoto(string sourceFile)
         {
             BitmapImage source = Product.LoadImage(sourceFile);

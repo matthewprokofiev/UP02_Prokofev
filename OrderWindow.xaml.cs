@@ -17,7 +17,7 @@ using System.Windows.Shapes;
 namespace UP02_Prokofev
 {
     /// <summary>
-    /// Interaction logic for OrderWindow.xaml
+    /// Окно добавления и редактирования заказа
     /// </summary>
     public partial class OrderWindow : Window
     {
@@ -72,6 +72,9 @@ namespace UP02_Prokofev
         /// <summary>
         /// Разбор строки «артикул, количество, ...»
         /// </summary>
+        /// <param name="text">Текст из поля «Артикул»</param>
+        /// <param name="errors">Сюда добавляются ошибки ввода</param>
+        /// <returns>Позиции заказа</returns>
         private List<OrderProduct> ParseArticles(string text, StringBuilder errors)
         {
             List<OrderProduct> items = new List<OrderProduct>();
@@ -108,6 +111,7 @@ namespace UP02_Prokofev
         /// <summary>
         /// Обновление состава заказа
         /// </summary>
+        /// <param name="items">Новый состав заказа</param>
         private void UpdateItems(List<OrderProduct> items)
         {
             foreach (OrderProduct old in order.OrderProduct.ToList())
@@ -130,6 +134,7 @@ namespace UP02_Prokofev
         /// <summary>
         /// Код получения: максимальный + 1
         /// </summary>
+        /// <returns>Новый код получения</returns>
         private int GetNewReceiveCode()
         {
             if (Entities.GetContext().Order.Count() == 0)
