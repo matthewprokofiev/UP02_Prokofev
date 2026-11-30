@@ -20,7 +20,7 @@ namespace UP02_Prokofev
         /// </summary>
         public decimal FinalPrice
         {
-            get { return Math.Round(Price * (100 - Discount) / 100, 2); }
+            get { return Math.Round(Price * (100 - Discount) / 100, 2, MidpointRounding.AwayFromZero); }
         }
 
         /// <summary>
