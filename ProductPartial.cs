@@ -58,6 +58,8 @@ namespace UP02_Prokofev
         /// <summary>
         /// Фото товара или заглушка picture.png
         /// </summary>
+        /// <param name="fileName">Имя файла из базы</param>
+        /// <returns>Фото товара или заглушка</returns>
         public static BitmapImage GetPhoto(string fileName)
         {
             string path = ImagesFolder + fileName;
@@ -69,6 +71,8 @@ namespace UP02_Prokofev
         /// <summary>
         /// Загрузка картинки без блокировки файла
         /// </summary>
+        /// <param name="path">Полный путь к картинке</param>
+        /// <returns>Загруженная картинка</returns>
         public static BitmapImage LoadImage(string path)
         {
             BitmapImage image = new BitmapImage();

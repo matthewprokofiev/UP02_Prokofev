@@ -17,7 +17,7 @@ using System.Windows.Shapes;
 namespace UP02_Prokofev.Pages
 {
     /// <summary>
-    /// Interaction logic for LoginPage.xaml
+    /// Страница входа
     /// </summary>
     public partial class LoginPage : Page
     {
@@ -29,6 +29,9 @@ namespace UP02_Prokofev.Pages
         /// <summary>
         /// Поиск пользователя по логину и паролю
         /// </summary>
+        /// <param name="login">Логин</param>
+        /// <param name="password">Пароль</param>
+        /// <returns>Пользователь или null, если не найден</returns>
         private User FindUser(string login, string password)
         {
             User user = Entities.GetContext().User.FirstOrDefault(u => u.Login == login);
