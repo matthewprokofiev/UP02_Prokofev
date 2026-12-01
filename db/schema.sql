@@ -41,12 +41,12 @@ CREATE TABLE Product (
     Article NVARCHAR(20) NOT NULL UNIQUE,
     ProductName NVARCHAR(300) NOT NULL,
     UnitID INT NOT NULL FOREIGN KEY REFERENCES Unit(UnitID),
-    Price DECIMAL(10,2) NOT NULL,
+    Price DECIMAL(10,2) NOT NULL CHECK (Price >= 0),
     SupplierID INT NOT NULL FOREIGN KEY REFERENCES Supplier(SupplierID),
     ManufacturerID INT NOT NULL FOREIGN KEY REFERENCES Manufacturer(ManufacturerID),
     CategoryID INT NOT NULL FOREIGN KEY REFERENCES Category(CategoryID),
-    Discount INT NOT NULL,
-    QuantityInStock INT NOT NULL,
+    Discount INT NOT NULL CHECK (Discount BETWEEN 0 AND 100),
+    QuantityInStock INT NOT NULL CHECK (QuantityInStock >= 0),
     Description NVARCHAR(MAX) NULL,
     Photo NVARCHAR(100) NULL
 );
@@ -68,13 +68,14 @@ CREATE TABLE [Order] (
     PickupPointID INT NOT NULL FOREIGN KEY REFERENCES PickupPoint(PickupPointID),
     UserID INT NOT NULL FOREIGN KEY REFERENCES [User](UserID),
     ReceiveCode INT NOT NULL,
-    OrderStatusID INT NOT NULL FOREIGN KEY REFERENCES OrderStatus(OrderStatusID)
+    OrderStatusID INT NOT NULL FOREIGN KEY REFERENCES OrderStatus(OrderStatusID),
+    CHECK (DeliveryDate >= OrderDate)
 );
 
 CREATE TABLE OrderProduct (
     OrderID INT NOT NULL FOREIGN KEY REFERENCES [Order](OrderID),
     ProductID INT NOT NULL FOREIGN KEY REFERENCES Product(ProductID),
-    Quantity INT NOT NULL,
+    Quantity INT NOT NULL CHECK (Quantity > 0),
     PRIMARY KEY (OrderID, ProductID)
 );
 GO
