@@ -166,7 +166,8 @@ namespace UP02_Prokofev
                 return;
             }
 
-            if (order == null)
+            bool isNew = order == null;
+            if (isNew)
             {
                 order = new Order();
                 order.ReceiveCode = GetNewReceiveCode();
@@ -186,6 +187,9 @@ namespace UP02_Prokofev
             catch (Exception ex)
             {
                 Debug.WriteLine("Ошибка сохранения заказа: " + ex);
+                Entities.CancelChanges();
+                if (isNew)
+                    order = null;
                 MessageBox.Show("Не удалось сохранить заказ в базе данных.\n" + ex.Message,
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -204,9 +208,20 @@ namespace UP02_Prokofev
             if (result != MessageBoxResult.Yes)
                 return;
 
-            Entities.GetContext().OrderProduct.RemoveRange(order.OrderProduct.ToList());
-            Entities.GetContext().Order.Remove(order);
-            Entities.GetContext().SaveChanges();
+            try
+            {
+                Entities.GetContext().OrderProduct.RemoveRange(order.OrderProduct.ToList());
+                Entities.GetContext().Order.Remove(order);
+                Entities.GetContext().SaveChanges();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("Ошибка удаления заказа: " + ex);
+                Entities.CancelChanges();
+                MessageBox.Show("Не удалось удалить заказ из базы данных.\n" + ex.Message,
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
             Debug.WriteLine("Заказ удалён: № " + order.OrderID);
             MessageBox.Show("Заказ удалён.", "Удаление", MessageBoxButton.OK, MessageBoxImage.Information);
             Close();

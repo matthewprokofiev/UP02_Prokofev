@@ -237,7 +237,8 @@ namespace UP02_Prokofev
                 return;
             }
 
-            if (product == null)
+            bool isNew = product == null;
+            if (isNew)
             {
                 product = new Product();
                 product.ProductID = GetNewId();
@@ -255,8 +256,12 @@ namespace UP02_Prokofev
             product.Discount = int.Parse(txtDiscount.Text);
 
             string oldPhoto = product.Photo;
+            string newPhoto = null;
             if (newPhotoFile != null)
-                product.Photo = SavePhoto(newPhotoFile);
+            {
+                newPhoto = SavePhoto(newPhotoFile);
+                product.Photo = newPhoto;
+            }
 
             try
             {
@@ -265,6 +270,10 @@ namespace UP02_Prokofev
             catch (Exception ex)
             {
                 Debug.WriteLine("Ошибка сохранения товара: " + ex);
+                Entities.CancelChanges();
+                DeletePhoto(newPhoto);
+                if (isNew)
+                    product = null;
                 MessageBox.Show("Не удалось сохранить товар в базе данных.\n" + ex.Message,
                     "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
@@ -296,8 +305,19 @@ namespace UP02_Prokofev
                 return;
 
             string photo = product.Photo;
-            Entities.GetContext().Product.Remove(product);
-            Entities.GetContext().SaveChanges();
+            try
+            {
+                Entities.GetContext().Product.Remove(product);
+                Entities.GetContext().SaveChanges();
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine("Ошибка удаления товара: " + ex);
+                Entities.CancelChanges();
+                MessageBox.Show("Не удалось удалить товар из базы данных.\n" + ex.Message,
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
             DeletePhoto(photo);
             Debug.WriteLine("Товар удалён: артикул " + product.Article + ", фото " + photo);
             MessageBox.Show("Товар удалён.", "Удаление", MessageBoxButton.OK, MessageBoxImage.Information);
