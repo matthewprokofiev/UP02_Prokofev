@@ -17,7 +17,7 @@
 - C#, WPF, .NET Framework 4.8
 - Entity Framework 6, Database First (модель `Model1.edmx`)
 - SQL Server Express LocalDB
-- Visual Studio 2022
+- Visual Studio 2026
 
 ## Структура
 
